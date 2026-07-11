@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Max Sbatte Marmellino</title>
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+
+<div id="app">
+  <div id="stage">
+
+    <!-- ============ INTRO ============ -->
+    <section id="screen-intro" class="screen is-active">
+      <div class="intro-slide" data-slide="0" style="background-image:url('assets/intro-1.jpg')"></div>
+      <div class="intro-slide" data-slide="1" style="background-image:url('assets/intro-2.jpg')"></div>
+      <div class="intro-slide" data-slide="2" style="background-image:url('assets/intro-3.jpg')"></div>
+      <div id="intro-caption" class="intro-caption"></div>
+      <button id="btn-skip" class="btn-skip">salta ▸</button>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="screen-menu" class="screen" style="background-image:url('assets/bg-menu.jpg')">
+      <div class="menu-shade"></div>
+      <svg id="menu-title" class="menu-title" viewBox="0 0 780 300" aria-label="Max Sbatte Marmellino">
+        <defs>
+          <radialGradient id="burst" cx="0.5" cy="0.46" r="0.6">
+            <stop offset="0" stop-color="#ffd766" stop-opacity="0.85"/>
+            <stop offset="0.55" stop-color="#ff9d2e" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff6cf"/>
+            <stop offset="0.35" stop-color="#ffd24d"/>
+            <stop offset="0.62" stop-color="#f59a1f"/>
+            <stop offset="1" stop-color="#c9600d"/>
+          </linearGradient>
+          <linearGradient id="stoneg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.4" stop-color="#d3d9df"/>
+            <stop offset="0.66" stop-color="#8c949e"/>
+            <stop offset="1" stop-color="#5f666f"/>
+          </linearGradient>
+        </defs>
+
+        <!-- bagliore d'impatto -->
+        <g transform="translate(390 156)">
+          <polygon fill="url(#burst)" points="0,-150 34,-46 150,-40 52,20 96,140 0,64 -96,140 -52,20 -150,-40 -34,-46"/>
+        </g>
+
+        <g font-family="Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif" text-anchor="middle">
+
+          <!-- MAX SBATTE (oro) -->
+          <g transform="rotate(-3 390 88)">
+            <g fill="#5a2c06">
+              <text x="391" y="90" font-size="82" letter-spacing="4">MAX SBATTE</text>
+              <text x="392" y="91" font-size="82" letter-spacing="4">MAX SBATTE</text>
+              <text x="393" y="92" font-size="82" letter-spacing="4">MAX SBATTE</text>
+              <text x="394" y="93" font-size="82" letter-spacing="4">MAX SBATTE</text>
+              <text x="395" y="94" font-size="82" letter-spacing="4">MAX SBATTE</text>
+            </g>
+            <text x="390" y="88" font-size="82" letter-spacing="4"
+                  fill="url(#goldg)" stroke="#3a1a03" stroke-width="7"
+                  paint-order="stroke" stroke-linejoin="round">MAX SBATTE</text>
+          </g>
+
+          <!-- MARMELLINO! (pietra) -->
+          <g transform="rotate(-3 390 212)">
+            <g fill="#2b2f34">
+              <text x="392" y="214" font-size="118" letter-spacing="1">MARMELLINO!</text>
+              <text x="394" y="216" font-size="118" letter-spacing="1">MARMELLINO!</text>
+              <text x="396" y="218" font-size="118" letter-spacing="1">MARMELLINO!</text>
+              <text x="398" y="220" font-size="118" letter-spacing="1">MARMELLINO!</text>
+              <text x="400" y="222" font-size="118" letter-spacing="1">MARMELLINO!</text>
+              <text x="402" y="224" font-size="118" letter-spacing="1">MARMELLINO!</text>
+            </g>
+            <text x="390" y="212" font-size="118" letter-spacing="1"
+                  fill="url(#stoneg)" stroke="#141619" stroke-width="9"
+                  paint-order="stroke" stroke-linejoin="round">MARMELLINO!</text>
+            <!-- crepe sulla scritta -->
+            <g fill="none" stroke="#3d444c" stroke-width="3.5" stroke-linecap="round" opacity="0.75">
+              <path d="M250 176 l12 16 -9 13 12 12"/>
+              <path d="M470 168 l-11 17 11 12 -8 15"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- schegge volanti -->
+        <g fill="#aab0b8" stroke="#141619" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M60 150 l22 -9 13 17 -19 13 z"/>
+          <path d="M712 120 l17 -11 15 13 -13 17 z"/>
+          <path d="M690 232 l14 -8 11 11 -10 13 z"/>
+          <path d="M96 236 l12 -10 14 8 -8 15 z"/>
+        </g>
+      </svg>
+      <button id="btn-play" class="btn-play">
+        <img src="assets/btn-play.png" alt="">
+        <span>AVVIA GIOCO</span>
+      </button>
+      <p class="menu-hint">Trascina all'indietro, mira e abbatti la statua a barilate!</p>
+    </section>
+
+    <!-- ============ LIVELLO ============ -->
+    <section id="screen-level" class="screen">
+      <div class="level-box">
+        <p class="level-pretitle">Difficoltà di questa partita</p>
+        <div id="level-badge" class="level-badge">
+          <span class="level-word">LIVELLO</span>
+          <span id="level-num" class="level-num">1</span>
+        </div>
+        <h2 id="level-name" class="level-name">FACILE</h2>
+        <div id="level-pips" class="level-pips">
+          <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+        <p id="level-desc" class="level-desc"></p>
+        <button id="btn-go" class="btn-big">VIA!</button>
+      </div>
+    </section>
+
+    <!-- ============ GIOCO ============ -->
+    <section id="screen-game" class="screen">
+      <div id="camera">
+        <div class="layer sky"></div>
+        <div class="layer tents"></div>
+        <div id="world" class="layer world">
+          <div id="ground"></div>
+          <img id="obstacle" src="assets/tree.png" alt="" draggable="false">
+          <img id="statue" src="assets/statue-0.png" alt="" draggable="false">
+          <div id="player">
+            <img id="body" src="assets/body.png" alt="" draggable="false">
+            <img id="arm" src="assets/arm.png" alt="" draggable="false">
+          </div>
+          <img id="barrel" src="assets/barrel.png" alt="" draggable="false">
+          <img id="rock" src="assets/rock.svg" alt="" draggable="false">
+          <div id="traj"></div>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div class="hud-box hud-shots">
+          <span class="hud-label">Barilotti</span>
+          <div id="shot-icons"></div>
+        </div>
+        <div class="hud-box hud-wind">
+          <span class="hud-label">Vento</span>
+          <div class="wind-row">
+            <img id="wind-arrow" src="assets/wind.png" alt="">
+            <div id="wind-pips" class="wind-pips"></div>
+          </div>
+        </div>
+        <div class="hud-box hud-statue">
+          <span class="hud-label">Statua</span>
+          <div id="integrity" class="integrity">
+            <span class="seg"></span><span class="seg"></span><span class="seg"></span>
+          </div>
+          <span id="statue-dist" class="statue-dist">a 100 m →</span>
+        </div>
+        <div class="hud-box hud-pc">
+          <img src="assets/coin-pc.png" alt="PC" class="pc-icon">
+          <span class="hud-label">in palio</span>
+          <span class="hud-value">5</span>
+        </div>
+        <button id="btn-mute" class="btn-round" title="Audio">🔊</button>
+      </div>
+
+      <div id="aim-hint" class="aim-hint">☝ Trascina all'indietro per mirare, rilascia per lanciare</div>
+      <div id="banner" class="banner"></div>
+    </section>
+
+    <!-- ============ FINE ============ -->
+    <section id="screen-end" class="screen">
+      <div id="end-bg" class="end-bg"></div>
+      <div class="end-shade"></div>
+      <div class="end-panel">
+        <h1 id="end-title">STATUA ABBATTUTA!</h1>
+        <p id="end-sub" class="end-sub"></p>
+        <div class="end-pc">
+          <img src="assets/coin-pc.png" alt="PC">
+          <span id="end-pc-value">+5</span>
+          <small>Punti Cattura</small>
+        </div>
+        <button id="btn-again" class="btn-big">GIOCA ANCORA</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="script.js?v=12"></script>
+</body>
+</html>
